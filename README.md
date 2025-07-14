@@ -232,10 +232,10 @@ When labeling is initiated, the system automatically generates standardized imag
 
 ## Technical Implementation
 
-### Signal Processing Pipeline
+### Signal Preprocessing Pipeline
 1. **Raw Data Import**: Homer2 .nirs or MATLAB .mat formats
 2. **Optical Density Conversion & Concentration Calculation**: Raw intensity to optical density conversion using modified Beer-Lambert law with age-dependent DPF
-3. **Heartbeat Filtering**: Spectral analysis fitting to obtain dynamic accurate heartbeat frequency ranges for different subjects
+3. **Heartbeat Fitting**: Spectral analysis fitting to obtain dynamic accurate heartbeat frequency ranges for different subjects
 4. **Wavelet Transform**: Continuous wavelet analysis for time-frequency features using dynamic heartbeat range-guided filtering
 
 ### Deep Learning Pipeline
