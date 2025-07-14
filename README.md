@@ -32,8 +32,6 @@
 - [Technical Implementation](#technical-implementation)
     - [Signal Processing Pipeline](#signal-processing-pipeline)
     - [Deep Learning Pipeline](#deep-learning-pipeline)
-- [Citation](#citation)
-- [Support](#support)
 
 # fNIRS Data Quality Assessment Software - User Manual
 
@@ -246,16 +244,3 @@ When labeling is initiated, the system automatically generates standardized imag
 3. **Model Training**: Transfer learning with pre-trained CNNs
 4. **Cross-Validation**: Subject-wise or segment-wise evaluation
 5. **Quality Assessment**: Automated batch prediction on new datasets
-
-## Citation
-
-If you use this software in your research, please cite:
-
-```
-[Citation information to be provided by authors]
-```
-
-## Support
-
-For technical support and questions, please refer to the documentation or contact the development team.
-
