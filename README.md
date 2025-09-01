@@ -1,4 +1,4 @@
-# fNIRS Data Quality Assessment Software - User Manual
+# DL-QC-fNIRS User Manual
 
 ## Table of Contents
 - [System Requirements](#system-requirements)
