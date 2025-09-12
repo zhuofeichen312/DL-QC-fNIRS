@@ -98,8 +98,9 @@ graph TD
 ### Load Window
 
 #### Supported Data Formats
-- **Homer2 .nirs files**: Standard fNIRS format
-- **MATLAB .mat files**: Must contain `d`, `SD` fields; optional `s`, `t`, `age` (age for DPF calculation)
+- **.snirf files**：Standard fNIRS format 
+- **.nirs files**: Standard fNIRS format
+- **.mat files**: Must contain `d`, `SD` fields; optional `s`, `t`, `age` (age for DPF calculation)
 
 #### Data Structure Support
 1. **Subfolder Structure**: `DatasetFolder/Subject1/data.nirs`
@@ -191,11 +192,11 @@ When labeling is initiated, the system automatically generates standardized imag
 **Navigation & Controls:**
 - **Sequential Navigation**: Previous/Next buttons (segment → channel → subject)
 - **Direct Selection**: Channel/segment buttons or dropdowns for large datasets
-- **Keyboard Shortcuts**: `←`/`→` (navigate), `G` (good), `B` (bad)
-- **Status Indicators**: ○ (unlabeled), ✓ (good), ✗ (bad), △ (partial)
+- **Keyboard Shortcuts**: `←`/`→` (navigate), `H` (high quality), `L` (low quality)
+- **Status Indicators**: ○ (unlabeled), ✓ (High quality), ✗ (low quality), △ (partial)
 - **Visual Feedback**: 
   - Channel button status: completed (dark gray/light blue), incomplete (light gray), current selected (highlighted bold)
-  - Segment button colors: good labels (green), bad labels (red), unlabeled (gray), current selected (highlighted bold)
+  - Segment button colors: high quality labels (green), low quality labels (red), unlabeled (gray), current selected (highlighted bold)
 
 **Data Management:**
 - **Auto-save**: Every 30 seconds with notifications
@@ -233,14 +234,14 @@ When labeling is initiated, the system automatically generates standardized imag
 ## Technical Implementation
 
 ### Signal Preprocessing Pipeline
-1. **Raw Data Import**: Homer2 .nirs or MATLAB .mat formats
+1. **Raw Data Import**: Homer3 snirf. or Homer2 .nirs or MATLAB .mat formats 
 2. **Optical Density Conversion & Concentration Calculation**: Raw intensity to optical density conversion using modified Beer-Lambert law with age-dependent DPF
 3. **Heartbeat Fitting**: Spectral analysis fitting to obtain dynamic accurate heartbeat frequency ranges for different subjects
 4. **Wavelet Transform**: Continuous wavelet analysis for time-frequency features using dynamic heartbeat range-guided filtering
 
 ### Deep Learning Pipeline
 1. **Image Generation**: CWT image generation and standardization after dynamic heartbeat range filtering
-2. **Data Labeling**: Manual binary classification (Good/Bad)
+2. **Data Labeling**: Manual binary classification (High quality/Low quality)
 3. **Model Training**: Transfer learning with pre-trained CNNs
 4. **Cross-Validation**: Subject-wise or segment-wise evaluation
 5. **Quality Assessment**: Automated batch prediction on new datasets
